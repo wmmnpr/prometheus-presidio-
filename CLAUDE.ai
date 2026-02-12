@@ -1,0 +1,38 @@
+Please create a dockerized python batch script to:
+1. scrape prometheus metrics from Spring Boot microservices whose metrics can be gotten at http://{microservice-name}:8080/actuator/prometheus'
+2. The list of hostname of the microservices to scrape can be hardcoded as list in python.
+3. The metrics labels should be analysed by Microsoft's Presidio for personally identifiable information, PII.
+4. If PII found in a metric's, the metric and it values should be written to a text file.
+5. The final text file from a batch run should be pushed to Azure blob storage and stored in a partition like folder system with year=2026,month=02,day=12 
+6. write the python script
+7. include the requirements file
+8. include Dockerfile to install the script and its requirements from this folder
+9. include instructions hows on how to set up in Azure the appropriate blob storage and the information you will need to push the final report after each run
+10. include README.md which describes how to build and deploy the app to Kubernetes. 
+11. Please ask any questions you might have.
+
+
+
+  1. Microservice list: Do you have a specific list of microservice hostnames, or should I use placeholder names like service-a, service-b, etc.?
+  Yes, use a placeholder
+
+  2. Azure Blob Storage authentication: Do you want to use:                                                                                                                                                                          
+     Connection string which I can configure in the script. 
+                                                                                                                   
+  3. Presidio analysis scope: Prometheus metric labels can include label names and label values. Should I scan:
+     Only label values.
+
+  4. PII detection sensitivity: Should I use Presidio's default entity list (email, phone, credit card, SSN, etc.), or do you want to customize which PII types to detect?
+    Default is good for now
+
+  5. Output format: For the text file written when PII is found, do you have a preferred format (e.g., plain text, CSV, JSON)?
+    CSV
+  
+  6. Scheduling: Should the script just run once per invocation (and be scheduled externally via a Kubernetes CronJob), or should it include its own internal scheduling loop?
+     Scheduled externally via a Kubernetes CronJob
+
+  7. Blob container name: Do you have a preferred Azure Blob Storage container name, or should I use something like pii-reports?
+     metrics-pii-reports is good
+  
+  8. Kubernetes target: Are you deploying to AKS (Azure Kubernetes Service) specifically, or a generic Kubernetes cluster?
+  Azure 
